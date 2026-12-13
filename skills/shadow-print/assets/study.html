@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>观星师 · 日蚀开锁 / 潮影</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121023;color:#fff1d0;font:15px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(1120px,95%);margin:0 auto;padding:22px 0}
+header,nav,.controls,.group,.time,.bottom{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bottom,nav{justify-content:space-between}h1{margin:0;font-size:clamp(22px,3.1vw,34px);letter-spacing:.04em}
+small{font:700 12px/1.3 system-ui;color:#f0ac79;letter-spacing:.16em}
+.scene{position:relative;margin:15px 0 12px;background:#22182f;border:1px solid #594057;border-radius:14px;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+button{border:1px solid #514563;color:#f9e9d6;background:#231f3a;border-radius:7px;font:inherit;font-size:14px;font-weight:bold;padding:7px 14px;cursor:pointer}
+button:hover{border-color:#fec490}button[aria-pressed="true"],#play{background:#ffc57c;color:#221329;border-color:#ffd29f}
+button:focus-visible,input:focus-visible{outline:2px solid #fd7081;outline-offset:3px}
+#play{min-width:7em}input{accent-color:#f27772;flex:1;min-width:60px;cursor:pointer}output{font:700 15px monospace;min-width:7.5em}
+.time{margin-bottom:17px;flex-wrap:nowrap} .bottom{margin-top:15px;border-top:1px solid #3c334f;padding-top:14px}
+.bottom p{font-size:14px;color:#c4b6d0;margin:0}#phase{color:#ffbd85;min-width:3em}#notes{margin:12px 0 0;color:#e9dbe8;font-size:14px}
+@media(max-width:720px){main{padding:14px 0}.group,nav,.time{gap:5px}button{font-size:12px;padding:7px 9px}.time{margin-bottom:10px}output{min-width:5em;font-size:13px}header small{font-size:10px}#play{min-width:5em}nav{justify-content:start;row-gap:9px}.bottom p,#notes{font-size:13px}}
+</style></head>
+<body>
+<main>
+<header><h1>观星师 · 日蚀开锁</h1><small>潮影　/　SHADOW PRINT</small></header>
+<div class="scene"><canvas width="2400" height="1040" id="view" role="img" aria-label="侧视全身观星师抬起月轮，向右方悬空星锁送出一道弧光"></canvas></div>
+<div class="time"><button id="play">▶ 试演</button><input id="seek" aria-label="预演时间" type="range" min="0" max="1320" value="532" step="1"><output id="ms"></output><b id="phase"></b></div>
+<nav>
+<div class="group" id="layers" role="group" aria-label="显示图层"><button data-key="all">合成</button><button data-key="actor">影人</button><button data-key="back">后景</button><button data-key="front">前景</button></div>
+<div class="group"><button id="mono" aria-pressed="false">墨影</button><button id="bones" aria-pressed="false">关节与挂点</button></div>
+<div class="group" id="outcomes" role="group" aria-label="接触结果"><button data-key="open">解锁</button><button data-key="ward">封闭</button><button data-key="miss">错过</button></div>
+</nav>
+<div class="bottom">
+<div class="group" id="marks"><button data-at="260">蓄势</button><button data-at="532">送光</button><button data-at="599">接触前</button><button data-at="640">结果</button><button data-at="897">回稳</button></div>
+<p>半速演示　/　320 ms 释放　/　600 ms 接触</p></div>
+<p id="notes"></p>
+</main>
+<script src="ink.js"></script><script src="study.js"></script>
+</body></html>

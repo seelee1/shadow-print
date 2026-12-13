@@ -1,0 +1,15 @@
+'use strict';
+const {bridge}=require('../assets/relay.js'),{at}=require('../assets/carve.js');
+const assert=require("node:assert/strict");
+const deep=assert.deepEqual,near=(a,b,e=1e-4)=>assert.ok(Math.abs(a-b)<e,a+" differs from "+b);
+const pin=t=>({x:2*t-40,y:3*t*t}),target={x:44,y:66};
+const r=bridge(pin,2,7,target,{arrival:{x:1,y:-3}});
+deep(r.sample(1).point,pin(1));deep(r.sample(2).point,pin(2));
+const t=1e-6,vel=(a,b,axis)=>(r.sample(b).point[axis]-r.sample(a).point[axis])/t;
+for(const k of ["x","y"])near(vel(2-t,2,k),vel(2,2+t,k));
+near(vel(7-t,7,'x'),1);near(vel(7-t,7,'y'),-3);
+assert.equal(r.sample(7-t).phase,"flight");assert.equal(r.sample(7).phase,"landed");
+deep(r.sample(7).point,target);target.x=333;deep(r.sample(11).point,{x:44,y:66});
+for(const t of [5,4,6,2,7,3,4])deep(r.sample(t).point,at(r.curve,(t-2)/5));
+assert.throws(()=>bridge(pin,2,2,target),RangeError);
+console.log("OK: position, slope, locked target, phases, backward seek and carve curve agreement.");

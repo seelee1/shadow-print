@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮影 · 春山与调频</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#261625;--paper:#f8f4ea;--red:#ab2f1d;--line:#d8c9b3;--dim:#73584a;font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink)}
+body.night{--ink:#f3ffea;--paper:#100d1c;--red:#d5fc55;--line:#433755;--dim:#c9bce4;color-scheme:dark}
+main{width:min(94%,1336px);margin:0 auto;padding:22px 0 28px}
+header,nav,.run,.transport,.toggles,.choose,.strip,.intro,.lead{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,nav,.run,.intro{justify-content:space-between}
+header{margin-bottom:16px}
+h1,h2,p{margin:0}
+h1{font:700 clamp(21px,2.35vw,34px)/1.4 "Songti SC",SimSun,serif;letter-spacing:.14em}
+.seal{width:44px;height:49px;color:var(--red)}
+.lead{gap:14px}
+a{color:var(--dim);text-decoration:underline;text-underline-offset:5px;margin-left:16px}
+button{cursor:pointer;font:inherit;font-weight:500;border:none;background:none;padding:6px 12px;color:var(--ink);border-radius:4px}
+button:hover,a:hover{color:var(--red)}
+button[aria-pressed=true],#go{background:var(--red);color:var(--paper)}
+button:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.choose{gap:7px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}
+.choose button{font-weight:700;padding:7px 16px}
+.choose .sep{width:1px;height:23px;margin:auto 10px;background:var(--line)}
+.strip{gap:1px}
+.strip button{padding:5px 14px}
+.strip button[aria-pressed=true]{background:transparent;color:var(--red);box-shadow:inset 0 -2px var(--red);border-radius:0}
+.inset{max-width:min(100%,max(770px,calc((100svh - 308px)*1.778)));margin:auto}
+.stage{position:relative;box-shadow:0 0 0 1px var(--line)}
+.stage.micro:not(:fullscreen){display:grid;place-items:center;aspect-ratio:16/9;background:var(--paper)}.stage.micro:not(:fullscreen) canvas{width:min(100%,var(--small))}canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation}
+.stage:fullscreen{background:#111;display:grid;place-items:center}
+.stage:fullscreen canvas{width:100%;height:100%;object-fit:contain}
+.toggles{font-size:14px;gap:16px}
+label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+input{margin:0;accent-color:var(--red)}
+input[type=checkbox]{width:16px;height:16px}
+.slider{display:block;width:100%;height:22px;cursor:pointer;touch-action:none;margin:11px 0 4px}
+.transport{gap:3px}
+.transport button{min-width:40px;padding:5px 9px}
+#go{min-width:63px}#pace{min-width:58px}
+output{font:14px ui-monospace,Consolas,monospace;margin-left:6px;color:var(--dim)}
+#key button{font-size:14px;padding:5px 9px;color:var(--dim)}
+#key button.chosen{color:var(--red);font-weight:700;box-shadow:inset 0 -2px var(--red);border-radius:0}
+.intro{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--dim)}
+.intro b{color:var(--red);margin-right:12px}
+.hint{font-size:13px}
+@media(max-width:1100px){
+ nav,.run{gap:9px}.choose{padding-bottom:10px}.inset{max-width:100%}.strip button{padding:5px 9px}
+ .choose button{padding:6px 12px}.choose .sep{display:none}
+}
+@media(max-width:760px){
+ :root{font-size:14px}main{padding-top:12px}header{margin-bottom:10px}
+ .lead{gap:6px}.seal{width:31px;height:37px}a{margin-left:8px;font-size:13px}
+ .choose{margin-bottom:10px;padding-bottom:8px}.strip{justify-content:space-between;width:100%}
+ .choose .strip button,.strip button{padding:5px 7px}.choose>.strip{order:3}.toggles{gap:9px;font-size:13px}
+ .run{gap:5px}.transport{gap:0}.transport button{min-width:32px;padding:6px 8px}
+ #go{min-width:51px}#pace{min-width:42px}#key{order:3}#key button{padding:6px 5px}
+ #full{padding:4px}.intro{margin-top:8px}.hint{display:none}
+}
+@media(max-width:390px){.transport output{font-size:12px}#key button{font-size:13px}.choose .strip button{padding:4px 5px}.lead{gap:4px}h1{font-size:18px}.toggles{gap:7px}}
+</style></head>
+<body><main>
+<header>
+<div class="lead"><svg class="seal" viewBox="0 0 50 54" fill="none" aria-hidden="true"><rect x="3" y="3" width="44" height="48" rx="3" stroke="currentColor" stroke-width="3"/><path d="M9 13L17 19L9 19ZM9 23L17 25L9 30ZM10 43L17 32L15 43ZM20 13L28 10H41V26L35 31V15L26 17V25L32 23L31 30L20 32ZM18 43Q24 34 42 29Q36 33 31 39L42 37Q36 44 18 43Z" fill="currentColor"/></svg><h1>潮影刻本</h1></div>
+<div><a href="press.html">刻纹试印</a><a href="study.html">观星师</a></div>
+</header>
+<nav class="choose" aria-label="图版与分层">
+<div id="species"><button aria-pressed="true">驮城鹿</button><button aria-pressed="false">调频蝉</button></div>
+<span class="sep"></span>
+<div class="strip" id="layers"><button>剪影</button><button>套色</button><button>刻纹</button><button>点睛</button><button>演出</button><button>只看轨迹</button></div>
+<div class="toggles"><label title="全程最高姿态约 100 CSS 像素"><input id="micro" type="checkbox">100 px</label><label><input id="pins" type="checkbox">挂点</label><label><input id="cut" type="checkbox">冲击帧</label></div>
+</nav>
+<div class="inset">
+<div class="stage" id="frame"><canvas id="screen" tabindex="0" width="1600" height="900" role="button" aria-label="播放或暂停图版"></canvas></div>
+<input class="slider" id="time" type="range" min="0" max="4000" step="1" value="0" aria-label="进度（毫秒）">
+<div class="run">
+<div class="transport"><button id="go">播放</button><button id="prev" title="上一帧" aria-label="上一帧">◀</button><button id="next" title="下一帧" aria-label="下一帧">▶</button><button id="pace" title="改变速度">1×</button><output id="read">0.000 / 4 s</output></div>
+<div class="strip" id="key"><button>静姿</button><button>蓄势</button><button>交接</button><button>行进</button><button>触点</button><button>余韵</button></div>
+<div><button id="full">全屏</button><button id="still">存图</button></div>
+</div></div>
+<div class="intro"><p><b id="title"></b><span id="desc"></span></p><span class="hint">空格 播放　← → 逐帧　1 – 6 切层</span></div>
+</main>
+<script src="ink.js"></script><script src="carve.js"></script><script src="relay.js"></script>
+<script src="stag.js"></script><script src="cicada.js"></script><script src="performance.js"></script>
+<script>
+(()=>{
+ const $=id=>document.getElementById(id),A=ShadowAtlas,g=$('screen').getContext('2d'),speeds=[1,.5,.25];
+ const one=['整段背弧托住枝角，腿之间留出三处不同宽度的空隙。','用朱砂把肩膀、前腿和角尖连成一个方向。','腹下的两条刻线在肩部收紧，铃坠比颈部更晚归位。','塔群藏入腹腔，肩线接住远山，枝头的花重复城中的朱色。','一朵花从角尖飞向枯枝。触点之后，花沿枝条次第开放。','短线记录角端运动，虚线是离手后的弧。回到演出，比较两条线的接缝。'];
+ const two=['收拢时两对翅膀交叠，展开后让深底穿过翼间。','前翅偏亮，后翅压暗。胸甲的圆腔保持稳定。','等距肋骨遇到翼尖逐渐收细，透孔让深底露出来。','胸腔的振动沿两侧翼脉传递，最亮的信号抵达翼尖。','两道声纹离开前翼，在上方交会，压成一行新刻度。','两边同时离开翼端，入射方向相反。打开挂点检查合拢处。'];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let species=location.hash==='#cicada'?1:0,layer=4,ms=0,rate=0,playing=false,id=0,last=0,drag=false;
+ const keys=()=>[0,1520,A.release[species]*4000,2460,2840,3110];
+ function redraw(){
+  const opt={layer:Math.min(4,layer),pins:$('pins').checked,path:layer===5,strike:$('cut').checked};
+  A.render(g,species,ms/4000,opt);
+  $('read').value=(ms/1000).toFixed(3)+' / 4 s';$('time').value=ms;
+  const a=keys().filter(t=>ms>=t-.01).length-1;
+  Array.from($('key').children).forEach((b,i)=>b.classList.toggle("chosen",i===a))
+ }
+ function select(){
+  document.body.classList.toggle('night',!!species);
+  $('frame').style.setProperty('--small',species?'222px':'218px');
+  $('frame').classList.toggle('micro',$('micro').checked);
+  for(const [name,k] of [['species',species],['layers',layer]])Array.from($(name).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+  $('title').textContent=species?'调频蝉 · 合声':'驮城鹿 · 春山';$('desc').textContent=(species?two:one)[layer];
+  $('cut').disabled=layer!==4;
+  if($('micro').checked)$('desc').textContent='按全程最高姿态约 100 CSS 像素显示。'+$('desc').textContent;
+  redraw()
+ }
+ function tick(t){if(!playing)return;ms=(ms+Math.max(0,t-last)*speeds[rate])%4000;last=t;redraw();id=requestAnimationFrame(tick)}
+ function play(on){cancelAnimationFrame(id);playing=on;$('go').textContent=on?'暂停':'播放';last=performance.now();if(on)id=requestAnimationFrame(tick)}
+ function seek(t){play(false);ms=Math.max(0,Math.min(4000,t));redraw()}
+ for(const [n,f] of [['species',i=>{species=i;select()}],['layers',i=>{play(false);layer=i;select()}],['key',i=>seek(keys()[i])]])
+  Array.from($(n).children).forEach((b,i)=>b.onclick=()=>f(i));
+ $('time').onpointerdown=()=>{drag=playing;play(false)};
+ $('time').oninput=e=>seek(+e.target.value);
+ window.addEventListener('pointerup',()=>{if(drag)play(true);drag=false});
+ window.addEventListener('pointercancel',()=>{drag=false});
+ $('micro').oninput=select;$('cut').oninput=$('pins').oninput=redraw;
+ $('go').onclick=$('screen').onclick=()=>play(!playing);
+ $('prev').onclick=()=>seek((Math.ceil(ms*.06-.0001)-1)/.06);
+ $('next').onclick=()=>seek((Math.floor(ms*.06+.0001)+1)/.06);
+ $('pace').onclick=()=>{rate=(rate+1)%speeds.length;$('pace').textContent=speeds[rate]+'×'};
+ $('still').onclick=()=>{const a=document.createElement('a');a.download=(species?'调频蝉':'驮城鹿')+'-'+Math.round(ms)+'ms.png';a.href=$('screen').toDataURL();a.click()};
+ $('full').hidden=!document.fullscreenEnabled;
+ $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('frame').requestFullscreen();
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)play(false)});
+ window.addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey)return;
+  if(e.key===' '&&e.target.type!=='checkbox')play(!playing);
+  else if(e.key==='Enter'&&e.target===$('screen'))play(!playing);
+  else if(e.key==='ArrowLeft')$('prev').click();
+  else if(e.key==='ArrowRight')$('next').click();
+  else if(/^[1-6]$/.test(e.key))$('layers').children[+e.key-1].click();else return;
+  e.preventDefault()
+ });
+ select();play(!reduced&&!location.search.includes('still'));
+})();
+</script></body></html>

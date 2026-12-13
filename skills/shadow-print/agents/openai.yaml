@@ -1,0 +1,4 @@
+interface:
+  display_name: "潮影 · 现代皮影与动态版画"
+  short_description: "从剪影与内刻出发，创作异兽、影人和由动作生长的特效，附交互样件"
+  default_prompt: "用 $shadow-print 为我的游戏创作一个有独立辨识度的角色和一招技能，让它的轮廓、内纹和发力动作彼此呼应。"

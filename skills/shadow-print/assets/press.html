@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮影 · 双轨刻纹试印</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#221f25;--red:#b33722;--paper:#f9f4e7;--edge:#cbbfa9;--mute:#645c54;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+body{max-width:1290px;margin:auto;padding:clamp(14px,3vw,40px)}
+header,.bar,.actions,.cap,.readout,label{display:flex;align-items:center}
+header{gap:16px;margin-bottom:22px}
+.seal{width:52px;height:58px;flex-shrink:0}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(23px,3vw,34px)/1.4 "Songti SC",SimSun,serif;letter-spacing:.09em}
+p{font-size:14px;color:var(--mute)}
+.pair,.sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+figure{position:relative;border-top:2px solid var(--ink);border-bottom:1px solid var(--edge)}
+.cap{gap:10px;padding:13px 0 0}
+.badge{background:var(--ink);color:var(--paper);padding:1px 9px;font-weight:700;font-size:14px}
+figure+figure{border-top-color:var(--red)}
+figure+figure .badge{background:var(--red)}
+h2{font-size:18px;letter-spacing:.08em}
+.hint{margin-left:auto;font-size:13px;color:var(--mute)}
+canvas{display:block}
+.plate{width:100%;height:auto}
+.readout{justify-content:space-between;gap:10px;min-height:60px;border-top:1px solid #dfd6c5;font-size:14px;color:var(--mute)}
+.mini{width:100px;height:auto}
+.readout b{color:var(--ink);font-weight:600}
+.bar{justify-content:space-between;gap:14px;margin:18px 0;flex-wrap:wrap}
+.actions{gap:16px;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:transparent;border:1px solid #a29787;padding:5px 15px;cursor:pointer;border-radius:3px}
+button:hover{border-color:var(--red);color:var(--red)}
+label{cursor:pointer;gap:7px}
+input{margin:0;accent-color:var(--red);cursor:pointer}
+input[type=checkbox]{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+#match{font-size:15px;color:var(--red)}
+.sliders{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,3vw,40px);background:#eee6d4;padding:17px 21px 12px}
+.sliders label{display:grid;grid-template-columns:1fr auto;font-weight:550}
+input[type=range]{width:100%;grid-column:1/-1;height:24px}
+output{color:var(--red)}
+footer{padding-top:15px}
+footer p+p{margin-top:5px}
+@media(max-width:875px){.sliders{grid-template-columns:repeat(2,minmax(0,1fr))}.pair{gap:14px}.readout{flex-wrap:wrap;padding:6px 0;gap:4px}.mini{width:78px}.hint,.readout{font-size:12px}}
+@media(max-width:645px){.pair{gap:12px}.seal{width:36px;height:43px}header{gap:10px;margin-bottom:15px}.cap{gap:5px;flex-wrap:wrap;padding-top:7px}.hint{width:100%;margin:0}.readout{display:block}.mini{margin:auto}.actions{gap:10px;font-size:14px}.bar{margin:14px 0;gap:10px}.sliders{font-size:14px;padding:12px 10px 8px}button{padding:4px 10px}.readout b{display:block}h2{font-size:16px}p{font-size:13px}}
+</style>
+<header>
+ <svg viewBox="0 0 52 58" class="seal" aria-hidden="true"><path fill="#b33722" d="M1 1H51V57H1Z"/><path fill="#fff3db" d="M7 47Q11 17 45 8Q41 42 20 44Q33 34 34 26Q27 38 7 47M10 38Q24 21 38 17Q22 19 10 38" fill-rule="evenodd"/><circle fill="#dfb76c" cx="39" cy="47" r="4"/></svg>
+ <div><h1>双轨刻纹试印</h1><p>同一枚赤羽，两种刀法。沿羽轴看到羽缘，比较每道墨痕之间留下的亮形。</p></div>
+</header>
+<main>
+ <div class="pair">
+  <figure><div class="cap"><span class="badge">甲</span><h2>定宽描线</h2><span class="hint">沿中线等宽落墨</span></div>
+   <canvas class="plate" id="line" width="1440" height="840" aria-label="定宽线在羽片上的分布"></canvas>
+   <figcaption class="readout"><canvas id="miniLine" class="mini" width="100" height="58" aria-label="甲，百像素试印"></canvas><span>线宽 <b id="lineWidth"></b></span><span>墨量 <b id="lineArea"></b></span></figcaption>
+  </figure>
+  <figure><div class="cap"><span class="badge">乙</span><h2>尖收色片</h2><span class="hint">双弧相向，两端合拢</span></div>
+   <canvas class="plate" id="taper" width="1440" height="840" aria-label="两头收尖的刻痕在羽片上的分布"></canvas>
+   <figcaption class="readout"><canvas id="miniTaper" class="mini" width="100" height="58" aria-label="乙，百像素试印"></canvas><span>峰宽 <b id="peakWidth"></b></span><span>墨量 <b id="taperArea"></b></span></figcaption>
+  </figure>
+ </div>
+ <form id="tools">
+  <div class="bar">
+   <div class="actions">
+    <label><input type="checkbox" id="balance" checked>匹配墨量</label>
+    <label><input type="checkbox" id="guide">显示轨线</label>
+    <button type="reset">复原</button>
+   </div>
+   <div id="match" role="status"></div>
+  </div>
+  <div class="sliders">
+   <label>间距指数<output for="spacing"></output><input id="spacing" type="range" min=".6" max="1.7" step=".05" value="1.15"></label>
+   <label>峰位<output for="peak"></output><input id="peak" type="range" min="10" max="90" value="36"></label>
+   <label>弯曲<output for="bend"></output><input id="bend" type="range" min="-34" max="34" value="-16"></label>
+   <label>峰宽<output for="width"></output><input id="width" type="range" min="2" max="22" step=".5" value="12"></label>
+  </div>
+ </form>
+ <footer>
+  <p>打开轨线看两条贝塞尔曲线。圆点是刻口起止位置，方点是曲线控制柄。间距指数越大，刻口越靠拢左端。峰位从羽轴向下缘量取。</p>
+  <p>墨量按 720 × 420 网格内刻痕的透明度覆盖面积估算，重叠处合并，越出羽片的部分裁去。匹配时自动调整甲的线宽，关闭时两边取相同最大宽度。小图按 100 像素宽采样，不含轨线。屏幕缩放、抗锯齿与周围色块都会影响实际观感。</p>
+ </footer>
+</main>
+<script src="carve.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.getElementById(s),{at,comb}=ShadowCarve;
+const ink='#201e28',red='#be3520',gold='#db9c45',ivory='#fff9e6',accent='#057c76';
+const railA=[{x:133,y:304},{x:258,y:237},{x:442,y:254},{x:609,y:118}];
+const railB=[{x:189,y:348},{x:364,y:377},{x:543,y:301},{x:629,y:119}];
+const count=17,steps=36;
+const field=new Path2D('M102 317C282 212 443 268 645 82Q605 200 536 239L557 236Q444 350 298 356L316 349Q229 371 102 317Z');
+function feather(g){
+ const path=(d,c)=>{g.fillStyle=c;g.fill(typeof d==='string'?new Path2D(d):d)};
+ // One sweeping ink mass, two differently sized curls and a sliver of gilt.
+ path('M56 366Q94 336 113 303Q136 216 238 161L220 185Q259 136 360 117L334 139C413 94 554 123 666 43Q617 197 553 230L575 219Q469 339 315 363L339 351Q252 390 115 329Z',ink);
+ path('M109 312Q178 227 295 209Q217 206 169 236C285 118 458 198 639 73Q583 153 435 201L470 180C334 235 269 208 109 312Z',red);
+ path('M136 290Q215 211 313 219C410 224 470 164 414 152Q377 145 357 171Q373 139 411 139C463 142 470 196 392 219C312 244 234 211 136 290Z',ivory);
+ path('M135 278Q219 174 343 191Q302 207 278 202Q249 203 230 210Q274 208 316 220Q216 205 135 278Z',ink);
+ path('M150 268Q244 167 361 180Q252 180 150 268Z',gold);
+ path('M357 204Q331 196 355 170Q367 160 392 160Q355 174 387 181Q401 187 401 170Q423 196 357 204Z',gold);
+ path('M379 189Q350 184 381 169Q362 187 403 187L389 195Q367 201 344 194Z',ink);
+ path('M444 146Q493 140 572 111Q478 162 444 146Z',ivory);
+ path('M435 190C518 159 539 158 632 86Q540 180 435 190Z',gold);
+ path(field,'#f3c879');
+ path('M107 317C259 229 418 258 613 115C483 269 259 298 107 317Z',ivory);
+ path('M184 339C375 367 492 290 565 238Q447 363 287 348L309 341Q252 358 184 339Z','#d8783b');
+ path('M56 366C156 250 291 251 418 214C247 276 180 248 56 366Z',gold);
+ path('M62 369Q180 286 291 271Q164 308 62 369Z',red);
+ for(let j=0;j<9;j++){
+  const x=239+j*11,y=192-j*1.6;
+  path('M'+x+' '+y+'l5 -4 -2 6 -5 4Z',ivory);
+ }
+ g.save();g.translate(551,88);
+ path('M0 -19Q2 -2 15 0Q2 2 0 19Q-2 2 -15 0Q-2 -2 0 -19Z',red);g.restore();
+}
+function guides(g,spacing){
+ g.save();
+ for(const rail of [railA,railB]){
+  g.beginPath();g.moveTo(rail[0].x,rail[0].y);
+  for(const p of rail.slice(1))g.lineTo(p.x,p.y);
+  g.setLineDash([6,6]);g.lineWidth=2;g.strokeStyle=accent;g.stroke();g.setLineDash([]);
+  g.beginPath();g.moveTo(rail[0].x,rail[0].y);g.bezierCurveTo(...rail.slice(1).flatMap(p=>[p.x,p.y]));
+  g.strokeStyle=ivory;g.lineWidth=6;g.stroke();g.strokeStyle=accent;g.lineWidth=3;g.stroke();
+  for(let i=0;i<count;i++){
+   const p=at(rail,(i/(count-1))**spacing);
+   g.beginPath();g.arc(p.x,p.y,4,0,2*Math.PI);g.fillStyle=ivory;g.fill();g.lineWidth=2;g.stroke();
+  }
+  for(const p of rail.slice(1,3)){g.fillStyle=accent;g.fillRect(p.x-6,p.y-6,12,12)}
+ }
+ g.restore();
+}
+// Recover both treatments from exactly the same sampled centerline.
+function geometry(options,width){
+ const curves=[],leaves=[];
+ for(const poly of comb(railA,railB,count,width/2,options)){
+  const line=new Path2D(),leaf=new Path2D();
+  poly.forEach((p,i)=>{
+   leaf.lineTo(p.x,p.y);
+   if(i<=steps){
+    const q=poly[(2*steps-i)%(2*steps)];
+    line.lineTo((p.x+q.x)/2,(p.y+q.y)/2)
+   }
+  });
+  leaf.closePath();curves.push(line);leaves.push(leaf);
+ }
+ return {curves,leaves}
+}
+function impression(g,shapes,width){
+ g.save();g.clip(field);g.lineWidth=width;g.strokeStyle=g.fillStyle=ink;g.lineJoin='round';
+ for(const shape of shapes)width?g.stroke(shape):g.fill(shape);
+ g.restore()
+}
+const mask=document.createElement('canvas');mask.width=720;mask.height=420;
+const mg=mask.getContext('2d',{willReadFrequently:true});
+function area(shapes,width=0){
+ mg.clearRect(0,0,720,420);impression(mg,shapes,width);
+ // Only scan a rectangle containing the clipped field.
+ const data=mg.getImageData(98,79,552,295).data;
+ let sum=0;for(let i=3;i<data.length;i+=4)sum+=data[i];
+ return sum/255;
+}
+function draw(id,small,shapes,width,spacing){
+ const canvas=$(id),g=canvas.getContext('2d');
+ g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,720,420);
+ feather(g);impression(g,shapes,width);
+ const m=$(small).getContext('2d');
+ m.clearRect(0,0,100,58);m.imageSmoothingQuality='high';m.drawImage(canvas,0,0,100,58);
+ if($('guide').checked)guides(g,spacing)
+}
+function render(){
+ const spacing=+$('spacing').value,bend=+$('bend').value,peak=+$('peak').value/100,width=+$('width').value;
+ const {curves,leaves}=geometry({steps,spacing,bend,peak},width);
+ let current=width;
+ const target=area(leaves);
+ if($('balance').checked){
+  let lo=0,hi=width;
+  for(let j=0;j<11;j++){
+   current=(lo+hi)/2;
+   if(area(curves,current)<target)lo=current;else hi=current;
+  }
+  current=(lo+hi)/2
+ }
+ const actual=area(curves,current);
+ draw('line','miniLine',curves,current,spacing);draw('taper','miniTaper',leaves,0,spacing);
+ $('lineWidth').textContent=current.toFixed(2)+' px';$('peakWidth').textContent=width.toFixed(1)+' px';
+ $('lineArea').textContent=Math.round(actual)+' px²';$('taperArea').textContent=Math.round(target)+' px²';
+ $('match').textContent='两侧墨量相差 '+(Math.abs(actual-target)/target*100).toFixed(2)+'%';
+ document.querySelectorAll('output').forEach((el,i)=>el.value=[spacing.toFixed(2),Math.round(peak*100)+'%',bend+' px',width.toFixed(1)+' px'][i]);
+}
+let raf=0;
+function schedule(){cancelAnimationFrame(raf);raf=requestAnimationFrame(render)}
+$('tools').oninput=schedule;$('tools').onreset=schedule;
+render();
+})();
+</script>
+</html>
